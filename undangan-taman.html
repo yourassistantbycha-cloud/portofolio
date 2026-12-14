@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Template Taman Teratai</title>
+<meta name="claude:search" content="Template undangan pernikahan digital bernama Taman Teratai, dengan lukisan taman, pendopo, bunga teratai, jendela bulan, dan kelopak berguguran. Pengunjung memilih satu dari tiga warna, membuka undangan, lalu melihat jadwal, amplop digital, dan RSVP. Semua nama dan data adalah contoh fiktif.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#2f4a3c;--paper:#f7f1e2;--ink:#2e3d33;--gold:#a8843f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#14130f;color:var(--ink);font:400 14px/1.7 "Plus Jakarta Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.2}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+main{max-width:440px;margin:0 auto;background:var(--paper);position:relative;overflow:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+nav{display:flex;gap:8px;justify-content:center;align-items:center;padding:10px;color:#d8d0bd;font-size:12px;flex-wrap:wrap}
+nav button{border:1px solid #5a5446;background:none;color:#eee6d3;border-radius:99px;padding:5px 14px}
+nav button[aria-pressed=true]{background:#eee6d3;color:#14130f}
+</style>
+<nav id="rel">Acara:</nav>
+<nav id="tabs" style="padding-top:0">Warna:</nav>
+<main id="main">
+<style>
+.scene{position:relative;height:calc(100vh - 56px);min-height:620px;max-height:860px;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center}
+.scene>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fl{position:absolute;left:-3%;width:106%;pointer-events:none;animation:sway 7s ease-in-out infinite alternate}
+.fl.t{top:-8px;transform-origin:50% 0}.fl.b{bottom:-8px;transform-origin:50% 100%;animation-delay:-3s}
+@keyframes sway{from{transform:scale(1) rotate(-.6deg)}to{transform:scale(1.045) rotate(.6deg)}}
+.cover{position:absolute;top:0;left:0;right:0;bottom:0;z-index:20;background:var(--paper);transition:opacity .9s .5s,visibility .9s .5s}
+.cover .in{height:calc(100vh - 56px);min-height:620px;max-height:860px;position:sticky;top:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;overflow:hidden;padding:20px}
+.moon{width:232px;height:232px;border-radius:50%;border:3px solid var(--gold);outline:1px solid var(--gold);outline-offset:7px;overflow:hidden;transition:transform 1.3s cubic-bezier(.6,0,.3,1);z-index:2}
+.moon img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;animation:drift 12s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.18)}}
+.moon{position:relative;flex:none}
+.moon>img{filter:saturate(.85) blur(1px)}
+.couple{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#3b2f2a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.couple path:not(.heart),.couple g.f circle{stroke-dasharray:600;animation:draw 2.4s ease both}
+@keyframes draw{from{stroke-dashoffset:600;fill-opacity:0}60%{fill-opacity:0}to{stroke-dashoffset:0;fill-opacity:1}}
+.couple .p{animation:breathe 4s ease-in-out infinite;transform-origin:50% 100%}
+.couple .groom{animation-name:lean-r}.couple .bride{animation-name:lean-l;animation-delay:.3s}
+@keyframes lean-r{50%{transform:rotate(1.6deg) translateY(-2px)}}@keyframes lean-l{50%{transform:rotate(-1.6deg) translateY(-2px)}}
+.couple .eye{fill:#2b2523;stroke-width:1.2;transform-box:fill-box;transform-origin:center;animation:blink 4.5s 2.6s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.couple .blush{fill:#e58f8a;opacity:.45;stroke:none}
+.couple .heart{fill:#d9707c;stroke:#fff;transform-box:fill-box;transform-origin:center;animation:love 2.2s ease-in-out infinite}
+@keyframes love{50%{transform:translateY(-6px) scale(1.18)}}
+.jas{fill:#34483f}.dasi{fill:#b8944d}
+.udeng,.emas,.bride.hair{display:none}
+[data-r=kristen] .bride.hair,[data-r=katolik] .bride.hair,[data-r=hindu] .bride.hair,[data-r=buddha] .bride.hair,[data-r=khonghucu] .bride.hair{display:inline}
+:is([data-r=kristen],[data-r=katolik],[data-r=hindu],[data-r=buddha],[data-r=khonghucu]) .bride.hij{display:none}
+:is([data-r=kristen],[data-r=katolik],[data-r=hindu],[data-r=buddha],[data-r=khonghucu]) .peci{display:none}
+[data-r=kristen] .jas{fill:#2f3440}[data-r=katolik] .jas{fill:#23283a}
+[data-r=hindu] .udeng,[data-r=hindu] .emas{display:inline}[data-r=hindu] .jas{fill:#f3ead6}[data-r=hindu] .dasi{fill:#b9822f}[data-r=hindu] .veil{display:none}[data-r=hindu] .gaun{fill:#c9973f}
+[data-r=buddha] .jas{fill:#8a6a3b}[data-r=buddha] .veil{display:none}[data-r=buddha] .gaun{fill:#f2e2bd}
+[data-r=khonghucu] .jas,[data-r=khonghucu] .gaun{fill:#a3202a}[data-r=khonghucu] .dasi{fill:#e2b44c}[data-r=khonghucu] .veil{display:none}[data-r=khonghucu] .emas{display:inline}
+.cover.open{opacity:0;visibility:hidden}.cover.open .moon{transform:scale(5)}
+.cover .fl{opacity:.95;z-index:1}
+.cover h1{font:400 46px/1.2 "Pinyon Script",cursive;color:var(--deep);z-index:2}
+.cover p,.cover label,.cover .btn{z-index:2;position:relative}
+.cover input{display:block;width:220px;text-align:center;background:var(--paper);border:0;border-bottom:1px solid var(--gold);padding:4px;color:var(--ink)}
+.btn{background:var(--deep);color:#fdf8ea;border:1px solid var(--gold);border-radius:99px;padding:10px 24px;font-weight:600;text-decoration:none;display:inline-block}
+</style>
+<div class="cover" id="cover"><div class="in">
+  <img class="fl t" data-a="top.webp" alt=""><img class="fl b" data-a="bot.webp" alt="">
+  <p id="cv" style="margin-top:26px"></p>
+  <div class="moon"><img data-a="bg.jpg" alt="Lukisan taman teratai"><svg class="couple" viewBox="0 0 232 232" role="img" aria-label="Sketsa pasangan pengantin">
+<g class="p groom">
+ <path class="jas f" d="M14 240C18 188 42 166 66 160L84 176L104 160C128 168 142 190 146 240Z"/>
+ <path class="f" fill="#fdf8ec" d="M68 161L84 176L101 161L93 210H77Z"/><path class="dasi f" d="M79 176h10l4 34-9 9-9-9Z"/>
+ <path class="f" fill="#f2cfae" d="M73 138v22q11 14 23 0v-22Z"/>
+ <path class="f" fill="#f2cfae" d="M55 94C54 130 68 151 85 151S115 130 113 94C105 76 64 76 55 94Z"/>
+ <path class="f" fill="#f2cfae" d="M55 104q-10-3-8 10 2 9 11 8M113 104q10-3 8 10-2 9-11 8"/>
+ <path class="f" fill="#2b2523" d="M55 100q-1-14 6-22h47q8 9 5 23-5-12-12-15-18 5-34 1-8 3-12 13Z"/>
+ <path class="f peci" fill="#1f2a27" d="M56 84L60 58Q84 48 110 58L113 84Q85 74 56 84Z"/>
+ <path d="M66 100q7-5 14-1M90 99q7-4 14 1M85 108q-1 10-4 13 3 3 7 1M73 132q12 10 24-1"/>
+ <g class="udeng"><path class="f" fill="#fbf4e8" d="M54 88Q52 62 84 58Q118 62 114 88Q84 76 54 88Z"/><path class="f" fill="#e6c983" d="M76 68L90 36L96 66Q86 62 76 68Z"/></g>
+ <g class="eye"><circle cx="73" cy="110" r="3.2"/></g><g class="eye"><circle cx="97" cy="110" r="3.2"/></g>
+ <ellipse class="blush" cx="67" cy="123" rx="7" ry="4"/><ellipse class="blush" cx="103" cy="123" rx="7" ry="4"/>
+</g>
+<g class="p bride hij">
+ <path class="f" fill="#fbf4e8" d="M154 62C118 62 109 92 111 122C112 150 100 170 92 186C98 214 104 228 102 240H222C216 208 224 196 208 176C194 160 199 140 197 118C196 84 184 62 154 62Z"/>
+ <path class="f" fill="#f4d3b6" d="M127 108C126 137 140 158 154 158S182 137 181 108C178 80 130 80 127 108Z"/>
+ <path class="f" fill="#e9dcc6" d="M127 110C128 80 180 78 181 110C170 96 162 93 154 93S136 97 127 110Z"/>
+ <path d="M122 140Q132 180 170 180M188 142Q184 170 156 190M112 196Q140 216 166 204"/>
+ <path d="M136 111q7-4 13 0M160 111q7-4 13 0M155 124q-2 6 2 8M144 140q10 8 21-1"/>
+ <g class="eye"><circle cx="143" cy="119" r="3.2"/><path d="M139 116l-4-3"/></g><g class="eye"><circle cx="166" cy="119" r="3.2"/><path d="M170 116l4-3"/></g>
+ <ellipse class="blush" cx="137" cy="132" rx="7" ry="4"/><ellipse class="blush" cx="172" cy="132" rx="7" ry="4"/>
+ <g class="f"><circle cx="180" cy="88" r="7" fill="#e8a7a6"/><circle cx="190" cy="99" r="5.5" fill="#f3cfc4"/><circle cx="170" cy="79" r="5" fill="#f3cfc4"/></g>
+</g>
+<g class="p bride hair">
+ <path class="f veil" fill="#ffffffcc" d="M154 64C112 66 108 120 100 160C94 196 84 220 80 240H228C224 214 214 192 208 158C200 112 196 66 154 64Z"/>
+ <path class="f rambut" fill="#3a2a24" d="M154 68C120 68 114 100 119 134C121 156 112 168 118 178Q136 172 140 150H170Q174 172 192 178C196 164 188 154 190 134C196 98 186 68 154 68Z"/>
+ <path class="f gaun" fill="#fbf4e8" d="M102 240C108 198 126 178 144 170L154 184L164 170C184 178 206 198 212 240Z"/>
+ <path class="f" fill="#f4d3b6" d="M144 150V172L154 184L164 172V150Z"/>
+ <path class="f" fill="#f4d3b6" d="M127 108C126 137 140 158 154 158S182 137 181 108C178 80 130 80 127 108Z"/>
+ <path class="f rambut" fill="#3a2a24" d="M126 114C122 76 186 76 182 114C174 98 164 92 156 92Q142 108 126 114Z"/>
+ <path d="M136 111q7-4 13 0M160 111q7-4 13 0M155 124q-2 6 2 8M144 140q10 8 21-1"/>
+ <g class="eye"><circle cx="143" cy="119" r="3.2"/><path d="M139 116l-4-3"/></g><g class="eye"><circle cx="166" cy="119" r="3.2"/><path d="M170 116l4-3"/></g>
+ <ellipse class="blush" cx="137" cy="132" rx="7" ry="4"/><ellipse class="blush" cx="172" cy="132" rx="7" ry="4"/>
+ <g class="f"><circle cx="182" cy="92" r="8" fill="#e8a7a6"/><circle cx="190" cy="105" r="5.5" fill="#f3cfc4"/><circle cx="172" cy="80" r="5.5" fill="#f3cfc4"/></g>
+ <g class="emas"><path class="f" fill="#e2b44c" d="M126 90L132 70L140 82L148 60L154 78L160 60L168 82L176 70L182 90Q154 74 126 90Z"/></g>
+</g>
+<path class="heart" d="M118 66c-16-10-14-24-5-24 3 0 5 3 5 5 0-2 2-5 5-5 9 0 11 14-5 24Z"/>
+</svg></div>
+  <h1 data-t="names"></h1>
+  <label>Kepada Yth.<input id="guest" placeholder="ketik nama tamu"></label>
+  <button class="btn" id="open">Buka Undangan</button>
+</div></div>
+<style>
+.hero{color:var(--deep)}
+.hero .tx{position:relative;margin-top:25%}
+.hero h1{font:400 58px/1.15 "Pinyon Script",cursive;text-shadow:0 0 18px var(--paper),0 0 8px var(--paper)}
+.hero p{font-weight:600;text-shadow:0 0 8px var(--paper),0 0 4px var(--paper)}
+.malam .hero{color:#fdf6e0}.malam .hero h1,.malam .hero p{text-shadow:0 2px 12px #000c}
+.petals{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.petals i{position:absolute;top:-20px;width:11px;height:16px;border-radius:80% 0 80% 0;background:#f4c4c2;animation:fall linear infinite}
+.malam .petals i{background:#e9e4f6}
+@keyframes fall{to{transform:translate(60px,900px) rotate(540deg)}}
+</style>
+<div class="scene hero">
+  <img class="bg" data-a="bg.jpg" alt=""><img class="fl t" data-a="top.webp" alt=""><img class="fl b" data-a="bot.webp" alt="">
+  <div class="tx"><p data-t="kind"></p><h1 id="hn"></h1><p>Minggu, 11 April 2027</p></div>
+  <div class="petals" id="petals"></div>
+</div>
+<style>
+section{padding:52px 28px;text-align:center;position:relative}
+section h2{font-size:32px;color:var(--deep);margin-bottom:12px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s}.rv.on{opacity:1;transform:none}
+.quote{font:italic 500 20px/1.55 "Cormorant Garamond",serif}
+.who h3{font:400 44px "Pinyon Script",cursive;color:var(--deep)}
+.count{display:flex;justify-content:center;gap:8px}
+.count div{width:70px;border:1px solid var(--gold);border-radius:40px 40px 8px 8px;padding:14px 0 8px;font-size:11px}
+.count b{display:block;font:600 27px "Cormorant Garamond",serif}
+.card{border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:4px;border-radius:150px 150px 10px 10px;padding:40px 18px 24px;margin-top:22px;background:#fffdf4}
+.card h3{font-size:26px;color:var(--deep)}.card .btn{margin-top:12px}
+.band{height:190px;overflow:hidden;position:relative}
+.band img{position:absolute;width:100%;left:0;bottom:-20px}
+form{display:grid;gap:8px}
+form input,form select,form textarea{border:1px solid var(--gold);border-radius:8px;padding:10px;width:100%;background:#fff;color:#222}
+.wish{text-align:left;padding:10px 0;border-bottom:1px solid #0002;overflow-wrap:anywhere}
+</style>
+<section class="rv"><p id="to" style="font-weight:600;margin-bottom:14px"></p><p class="quote" data-t="salam"></p><p style="margin-top:14px" data-t="kutip"></p><p style="font-weight:600" data-t="sumber"></p></section>
+<section class="rv who" id="who"></section>
+<style>
+.alur{list-style:none;position:relative;text-align:left;margin-top:18px}
+.alur::before{content:"";position:absolute;left:13px;top:6px;bottom:6px;width:2px;background:var(--gold);opacity:.6}
+.alur li{position:relative;padding:0 0 18px 44px}
+.alur li::before{content:"\2665";position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff;border:1px solid var(--gold);outline:3px solid var(--paper);display:grid;place-items:center;font-size:12px}
+.alur .k{border:1px solid var(--gold);border-radius:14px;background:#fffdf4;color:#2e3d33;padding:12px 14px}
+.alur small{letter-spacing:.14em;text-transform:uppercase;color:#8a6c2f;font-weight:600}
+.alur h3{font-size:21px;margin:2px 0}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.gal div{aspect-ratio:3/4;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:3px;border-radius:90px 90px 8px 8px;background:linear-gradient(165deg,var(--paper),var(--deep));display:flex;align-items:flex-end;justify-content:center;padding:12px;font-size:12px;color:#fff;text-shadow:0 1px 3px #000a}
+</style>
+<section class="rv"><h2>Awal Mula Kami Bertemu</h2><ol class="alur" id="kisah"></ol></section>
+<section class="rv"><h2>Menuju Hari Bahagia</h2><div class="count" id="count"></div></section>
+<section class="rv"><h2>Rangkaian Acara</h2><div id="events"></div>
+</section>
+<div class="band"><img data-a="bot.webp" alt=""></div>
+<section class="rv"><h2>Galeri</h2><div class="gal"><div>Foto 1</div><div>Foto 2</div><div>Foto 3</div><div>Foto 4</div></div><p style="font-size:12px;margin-top:12px">Contoh: diisi foto prewedding klien.</p></section>
+<section class="rv"><h2>Amplop Digital</h2><p>Doa restu Anda adalah hadiah terindah.</p><div class="card"><h3>Bank Contoh</h3><p>0000 0000 00<br>a.n. Nama Penerima</p><button class="btn" id="copy">Salin nomor</button></div></section>
+<section class="rv"><h2>RSVP &amp; Ucapan</h2>
+  <form id="rsvp"><input name="nama" required placeholder="Nama" aria-label="Nama"><select name="hadir" aria-label="Kehadiran"><option>Hadir</option><option>Tidak bisa hadir</option></select><textarea name="pesan" rows="3" required placeholder="Ucapan dan doa" aria-label="Ucapan"></textarea><button class="btn">Kirim ucapan</button></form>
+  <p style="font-size:12px;margin-top:8px">Mode demo: ucapan tidak disimpan.</p><div id="wishes"></div>
+</section>
+<div class="scene" style="height:440px;min-height:0;justify-content:center"><img class="bg" data-a="bg.jpg" alt=""><img class="fl t" data-a="top.webp" alt=""><div style="position:relative;background:var(--paper);border-radius:99px;padding:14px 26px;margin-top:60px"><p data-t="tutup"></p><h2 data-t="names" style="font:400 36px 'Pinyon Script',cursive"></h2></div></div>
+<style>.music{position:fixed;right:14px;bottom:14px;z-index:25;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:var(--deep);color:#fff;font-size:18px}</style>
+<button class="music" id="music" aria-label="Musik" aria-pressed="false">♪</button>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const W={zamrud:["Zamrud","#2f4a3c","#f7f1e2"],fajar:["Fajar","#6b3f52","#fbf0ea"],malam:["Malam","#1d2d4d","#f4f1f8"]};
+function warna(k){
+  document.querySelectorAll("img[data-a]").forEach(i=>i.src=k+"-"+i.dataset.a);
+  const r=document.documentElement.style;r.setProperty("--deep",W[k][1]);r.setProperty("--paper",W[k][2]);
+  $("main").className=k;
+  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));
+}
+for(const k in W){const b=document.createElement("button");b.textContent=W[k][0];b.dataset.k=k;b.onclick=()=>{warna(k);$("cover").classList.remove("open");music(false);scrollTo(0,0)};$("tabs").append(b)}
+for(let i=0;i<16;i++){const p=document.createElement("i");p.style.cssText=`left:${Math.random()*100}%;animation-duration:${7+Math.random()*7}s;animation-delay:${-Math.random()*12}s;opacity:${.5+Math.random()*.5}`;$("petals").append(p)}
+function tick(){const s=Math.max(0,Math.floor((new Date("2027-04-11T08:00:00+07:00")-Date.now())/1000));
+  $("count").innerHTML=[[s/86400,"Hari"],[s/3600%24,"Jam"],[s/60%60,"Menit"],[s%60,"Detik"]].map(v=>`<div><b>${Math.floor(v[0])}</b>${v[1]}</div>`).join("")}
+tick();setInterval(tick,1000);
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("on")),{threshold:.15});
+document.querySelectorAll(".rv").forEach(s=>io.observe(s));
+let ac,timer,n=0;const tune=[392,494,587,740,659,587,494,587,440,523,659,784,740,587,494,392];
+function music(on){clearInterval(timer);$("music").setAttribute("aria-pressed",on);$("music").textContent=on?"❚❚":"♪";if(!on)return;
+  try{ac=ac||new AudioContext();ac.resume();timer=setInterval(()=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=tune[n++%16];g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.001,t+1.4);o.connect(g).connect(ac.destination);o.start();o.stop(t+1.4)},480)}catch(e){}}
+$("music").onclick=()=>music($("music").getAttribute("aria-pressed")!=="true");
+$("open").onclick=()=>{$("to").textContent="Kepada Yth. "+($("guest").value.trim()||"Bapak/Ibu Tamu Undangan");$("cover").classList.add("open");music(true)};
+$("copy").onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText("0000000000");b.textContent="Tersalin"}catch(x){b.textContent="Salin manual: 0000000000"}};
+$("rsvp").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),p=document.createElement("p"),b=document.createElement("b");p.className="wish";b.textContent=f.get("nama")+" · "+f.get("hadir");p.append(b,document.createElement("br"),f.get("pesan"));$("wishes").prepend(p);e.target.reset()};
+const A={
+islam:{tab:"Islam",a:"Raka",b:"Nadia",cover:"The Wedding of",kind:"Walimatul 'Urs",salam:"Assalamu'alaikum Warahmatullahi Wabarakatuh",kutip:"“Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya.”",sumber:"QS. Ar-Rum: 21",ev:[["Akad Nikah","08.00 - 10.00","Masjid Contoh"],["Walimatul 'Urs","11.00 - 14.00","Pendopo Contoh"]],tutup:"Wassalamu'alaikum Warahmatullahi Wabarakatuh"},
+kristen:{tab:"Kristen",a:"Daniel",b:"Grace",cover:"Holy Matrimony",kind:"Pemberkatan Nikah",salam:"Salam damai sejahtera dalam kasih Tuhan",kutip:"“Demikianlah mereka bukan lagi dua, melainkan satu. Karena itu, apa yang telah dipersatukan Allah, tidak boleh diceraikan manusia.”",sumber:"Matius 19:6",ev:[["Pemberkatan Nikah","10.00 - 11.30","Gereja Contoh"],["Resepsi","18.00 - 21.00","Gedung Contoh"]],tutup:"Tuhan Yesus memberkati"},
+katolik:{tab:"Katolik",a:"Yosef",b:"Clara",cover:"Sakramen Perkawinan",kind:"Misa Perkawinan",salam:"Salam damai dalam kasih Kristus",kutip:"“Dan di atas semuanya itu: kenakanlah kasih, sebagai pengikat yang mempersatukan dan menyempurnakan.”",sumber:"Kolose 3:14",ev:[["Sakramen Perkawinan","09.00 - 11.00","Gereja Santo Contoh"],["Resepsi","18.00 - 21.00","Gedung Contoh"]],tutup:"Berkah Dalem"},
+hindu:{tab:"Hindu",a:"Wayan",b:"Ayu",cover:"Wiwaha Samskara",kind:"Pawiwahan",salam:"Om Swastyastu",kutip:"Semoga kalian berdua tetap bersatu, tidak pernah terpisahkan, dan hidup bahagia bersama anak cucu.",sumber:"Disarikan dari Rgveda X.85.42",ev:[["Upacara Pawiwahan","10.00 - selesai","Rumah Keluarga Contoh"],["Resepsi","13.00 - 18.00","Bale Banjar Contoh"]],tutup:"Om Shanti, Shanti, Shanti, Om"},
+buddha:{tab:"Buddha",a:"Adi",b:"Metta",cover:"Avaha-Vivaha",kind:"Perkawinan Dharmika",salam:"Namo Buddhaya",kutip:"Pasangan yang sepadan dalam keyakinan, kebajikan, kemurahan hati, dan kebijaksanaan akan hidup selaras bersama.",sumber:"Disarikan dari Samajivi Sutta (AN 4.55)",ev:[["Pemberkatan di Vihara","09.00 - 11.00","Vihara Contoh"],["Resepsi","12.00 - 15.00","Gedung Contoh"]],tutup:"Sabbe satta bhavantu sukhitatta"},
+khonghucu:{tab:"Khonghucu",a:"Kevin",b:"Michelle",cover:"Li Yuan",kind:"Peneguhan Perkawinan",salam:"Wei De Dong Tian",kutip:"Pernikahan mempersatukan kebaikan dua keluarga, untuk menghormati leluhur dan melanjutkan generasi.",sumber:"Disarikan dari Li Ji, bab Hun Yi",ev:[["Li Yuan","09.00 - 11.00","Litang Contoh"],["Resepsi","18.00 - 21.00","Restoran Contoh"]],tutup:"Shanzai"}
+};
+function agama(k){
+  const d=A[k],names=d.a+" & "+d.b;
+  $("main").dataset.r=k;
+  const t={...d,names};
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+  $("cv").textContent=d.cover;$("hn").innerHTML=d.a+"<br>&amp; "+d.b;
+  $("who").innerHTML=`<h3>${d.a}</h3><p>Putra dari Bapak Contoh &amp; Ibu Contoh</p><p class="quote">&amp;</p><h3>${d.b}</h3><p>Putri dari Bapak Contoh &amp; Ibu Contoh</p>`;
+  $("events").innerHTML=d.ev.map(e=>`<div class="card"><h3>${e[0]}</h3><p>Minggu, 11 April 2027<br>${e[1]} WIB<br>${e[2]}, Yogyakarta</p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Yogyakarta">Lihat lokasi</a></div>`).join("");
+  $("wishes").textContent="";
+  const kota=typeof dk!=="undefined"?D[dk][1]:"Yogyakarta";
+  $("kisah").innerHTML=[["2022","Pertama Bertemu",`Sebuah acara kampus di ${kota} mempertemukan ${d.a} dan ${d.b}. Berawal dari meminjam pulpen, berlanjut obrolan sampai sore.`],["2023","Mulai Dekat","Dari teman diskusi menjadi teman cerita. Pelan-pelan kami sadar tujuan kami sama."],["2025","Lamaran","Dua keluarga bertemu, saling mengenal, dan memberi restu."],["2027","Menuju Pernikahan","Dengan doa orang tua, kami melangkah ke hari bahagia."]].map(x=>`<li><div class="k"><small>${x[0]}</small><h3>${x[1]}</h3><p>${x[2]}</p></div></li>`).join("");$("to").textContent="";
+  const c=document.querySelector(".couple");c.replaceWith(c.cloneNode(true));
+  document.querySelectorAll("#rel button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));
+}
+for(const k in A){const b=document.createElement("button");b.textContent=A[k].tab;b.dataset.k=k;b.onclick=()=>{agama(k);$("cover").classList.remove("open");music(false);scrollTo(0,0)};$("rel").append(b)}
+warna("zamrud");agama("islam");
+</script>
+<script id="pasangan">
+(()=>{
+const O='#3b2b26';
+const P=(d,f,x='')=>`<path d="${d}" fill="${f}" ${x}/>`;
+const C=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`;
+const E=(x,y,rx,ry,f,e='')=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" ${e}/>`;
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const bunga=(x,y,r,a,b)=>rep(6,i=>E(x+Math.cos(i*1.047)*r*.6,y+Math.sin(i*1.047)*r*.6,r*.5,r*.5,a,'stroke="none"'))+C(x,y,r*.4,b,'stroke="none"');
+const daun=(x,y,l,a,f)=>`<g transform="translate(${x} ${y}) rotate(${a})">${P(`M0 0Q${l*.4} ${-l*.34} ${l} 0Q${l*.4} ${l*.34} 0 0Z`,f,'stroke="none"')}<path d="M0 0H${l*.85}" stroke="#ffffff55" fill="none"/></g>`;
+function muka(x,y,cewek,kulit){
+ const mata=dx=>`<g class="kedip">${E(x+dx,y+2,3.6,4.2,'#2b201d','stroke="none"')}${C(x+dx+1.3,y+.6,1.2,'#fff','stroke="none"')}</g>`+
+  `<path d="M${x+dx-7} ${y-8}q7 -${cewek?5:3} 14 -1" fill="none" stroke-width="${cewek?1.6:2.6}"/>`+
+  (cewek?`<path d="M${x+dx-6} ${y-1}q6 -5 12 0M${x+dx+(dx<0?-6:6)} ${y-1}l${dx<0?-3:3} -3" fill="none" stroke-width="1.5"/>`:'');
+ return P(`M${x-6} ${y+24}v18q6 8 12 0v-18Z`,kulit)+
+  (cewek?'':C(x-27,y+5,5.5,kulit)+C(x+27,y+5,5.5,kulit))+
+  P(cewek?`M${x-26} ${y-4}C${x-27} ${y+20} ${x-11} ${y+33} ${x} ${y+33}S${x+27} ${y+20} ${x+26} ${y-4}C${x+24} ${y-34} ${x-24} ${y-34} ${x-26} ${y-4}Z`
+          :`M${x-27} ${y-6}C${x-28} ${y+18} ${x-16} ${y+32} ${x} ${y+33}S${x+28} ${y+18} ${x+27} ${y-6}C${x+24} ${y-34} ${x-24} ${y-34} ${x-27} ${y-6}Z`,kulit)+
+  mata(-11)+mata(11)+
+  `<path d="M${x+1} ${y+3}q-3 9 1 11" fill="none" stroke-width="1.1" opacity=".6"/>`+
+  P(`M${x-8} ${y+19}Q${x} ${y+28} ${x+8} ${y+19}Q${x} ${y+22} ${x-8} ${y+19}Z`,cewek?'#c4525c':'#b9706a','stroke-width="1"')+
+  E(x-17,y+13,6,3.5,'#e8877f','opacity=".4" stroke="none"')+E(x+17,y+13,6,3.5,'#e8877f','opacity=".4" stroke="none"');
+}
+const tangan=(x,y,m,kulit,lengan)=>`<g class="lambai" style="transform-origin:${x+m*30}px ${y+52}px">`+
+ P(`M${x+m*42} ${y+68}Q${x+m*30} ${y+40} ${x-m*2} ${y+30}L${x+m*10} ${y+18}Q${x+m*42} ${y+28} ${x+m*58} ${y+56}Z`,lengan)+
+ P(`M${x-8} ${y+30}C${x-12} ${y+14} ${x-10} ${y+6} ${x-9} ${y-12}q0 -5 4 -5t4 5v10l1 -20q1 -5 5 -4t3 6v18l3 -16q1 -5 5 -4t2 6l-2 18q6 -8 9 -6t0 8q-5 12 -10 20Z`,kulit)+
+ E(x+2.5,y+3,4.6,2.4,'none','stroke="#e0b64e" stroke-width="2.6"')+
+ `<g class="kilau" style="transform-origin:${x+7}px ${y-1}px">${P(`M${x+7} ${y-10}l2 7 7 2-7 2-2 7-2-7-7-2 7-2Z`,'#fff6c8','stroke="#e0b64e" stroke-width=".8"')}</g></g>`;
+const hati=`<g class="melayang">${P('M150 62c-15-9-13-22-5-22 3 0 5 2 5 5 0-3 2-5 5-5 8 0 10 13-5 22Z','#d9707c','stroke="#fff"')}</g>`;
+function hindu(){
+ let s=`<rect width="300" height="400" fill="#c9653a" stroke="none"/><rect y="0" width="300" height="70" fill="#a9392b" stroke="none"/>`;
+ s+=rep(2,i=>{const x=i?262:38;return rep(13,k=>P(`M${x} 74L${x+56*Math.cos(Math.PI+k*Math.PI/12)} ${74+56*Math.sin(Math.PI+k*Math.PI/12)}L${x+56*Math.cos(Math.PI+(k+1)*Math.PI/12)} ${74+56*Math.sin(Math.PI+(k+1)*Math.PI/12)}Z`,k%2?'#e8c15a':'#f6ead0','stroke="none"'))+`<path d="M${x} 74V300" stroke="#8a5a22" stroke-width="4"/>`});
+ s+=rep(11,i=>bunga(i*30,14+(i%2)*9,11,i%3?'#f3c33c':'#f6ead0','#c8432f'));
+ s+=rep(2,i=>{const x=i?232:68;return P(`M${x-52} 250Q${x-56} 130 ${x} 118Q${x+56} 130 ${x+52} 250Z`,'#c79a3a')+P(`M${x-38} 250Q${x-42} 146 ${x} 134Q${x+42} 146 ${x+38} 250Z`,'#97271f')+rep(9,k=>C(x-48*Math.cos(k*Math.PI/8),190-66*Math.sin(k*Math.PI/8),4,'#f1d27c'))});
+ // mempelai pria
+ s+=`<g class="nafas">`+P('M22 400Q24 236 62 216L90 204Q102 214 114 204L142 218Q166 240 168 400Z','#b3a291')+
+  P('M90 204q12 12 24 0l-2 16q-10 6-20 0Z','#a18f7e')+`<path d="M102 220V330M60 262l18 6M36 310q18 20 50 22" fill="none" stroke="#8a7867"/>`+
+  rep(4,i=>C(102,236+i*24,3,'#d9b45c'))+P('M70 250l8 -8 8 8-8 8Z','#d9b45c')+
+  P('M30 346Q96 362 164 344V400H30Z','#5b3a70')+rep(12,i=>P(`M${36+i*11} 372l5 -7 5 7-5 7Z`,'#d9b45c','stroke="none"'))+
+  muka(102,154,false,'#e7b88f')+
+  P('M74 148q-3-30 28-32t28 32q-6-12-12-14-16 7-32 0-8 3-12 14Z','#221a17')+
+  P('M72 138Q70 112 102 110Q134 112 132 138Q102 124 72 138Z','#5d3566')+
+  P('M84 120L104 88L112 114L130 102L126 126Q104 112 84 120Z','#7b4a86')+
+  P('M88 128q14-10 28 0q-6 8-14 8t-14-8Z','#d9b45c')+rep(5,i=>C(80+i*11,130-Math.sin(i*.8)*8,2.4,'#f1d27c','stroke="none"'))+`</g>`;
+ // mempelai wanita
+ s+=`<g class="nafas n2">`+E(234,140,31,28,'#1f1715')+
+  P('M138 400Q142 250 174 224L190 208Q198 236 210 236T230 208L250 222Q284 250 286 400Z','#e9bfb6')+
+  rep(46,i=>bunga(160+(i*37)%110,262+(i*53)%82,4.2,'#f7dcd5','#d9a59c'))+
+  P('M168 326Q212 340 258 324L262 352Q212 368 164 352Z','#5b3a70')+rep(9,i=>C(172+i*10,340+Math.sin(i)*4,2.2,'#d9b45c','stroke="none"'))+
+  P('M156 366Q214 380 272 362L286 400H140Z','#4c2f63')+rep(12,i=>P(`M${150+i*11} 388l5 -7 5 7-5 7Z`,'#d9b45c','stroke="none"'))+
+  P('M192 210Q198 236 210 236T228 210L220 196H200Z','#f1c6a2')+
+  muka(210,154,true,'#f1c6a2')+
+  P('M182 156C176 110 244 108 240 156C232 136 222 130 214 130Q200 148 182 156Z','#1f1715')+
+  bunga(241,156,13,'#c8332b','#f1d27c')+
+  rep(9,i=>{const x=178+i*8,h=18+Math.sin(i/8*Math.PI)*24;return P(`M${x-5} ${128-Math.sin(i/8*Math.PI)*12}L${x} ${128-h-12}L${x+5} ${128-Math.sin(i/8*Math.PI)*12}Z`,i%2?'#e8b23a':'#f4cf62')})+
+  P('M176 136Q208 104 244 134L242 122Q208 90 178 124Z','#d69a28')+rep(8,i=>bunga(182+i*8,124-Math.sin(i/7*Math.PI)*13,5,'#f6d573','#c8432f'))+
+  C(183,172,7,'#f0c24e')+C(183,172,2.5,'#c8432f')+`</g>`;
+ return s+tangan(130,252,-1,'#e7b88f','#b3a291')+tangan(170,258,1,'#f1c6a2','#e9bfb6')+hati;
+}
+function anjing(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})"><g class="anjing">`+
+ `<g class="ekor">${C(30,-2,9,'#fdfbf6')+C(36,-9,7,'#fdfbf6')}</g>`+E(8,8,26,20,'#fdfbf6')+C(-8,30,7,'#fdfbf6')+C(20,30,7,'#fdfbf6')+
+ C(-20,-12,10,'#f4ede2')+C(16,-12,10,'#f4ede2')+C(-2,-14,19,'#fdfbf6')+C(-2,-30,9,'#fdfbf6','stroke="none"')+
+ C(-9,-16,2.8,'#1d1512')+C(6,-16,2.8,'#1d1512')+E(-1.5,-8,4,3,'#1d1512')+P('M-4 -3q3 7 6 0Z','#e8848a','stroke-width="1"')+`</g></g>`}
+function buddha(){
+ let s=`<rect width="300" height="400" fill="#33503b" stroke="none"/>`;
+ const g=['#2f5a3c','#47754a','#5f8d55','#294a35','#76a062'];
+ s+=rep(120,i=>daun((i*71)%320-14,(i*113)%300-6,26+(i*7)%26,(i*97)%360,g[i%5]));
+ s+=rep(2,i=>`<path d="M${i?292:8} 320Q${i?262:38} 200 ${i?286:14} 60" stroke="#5b4636" stroke-width="7" fill="none"/>`);
+ s+=rect(0,306,300,30,'#8d8a80')+rect(0,336,300,64,'#b9b4a6')+`<path d="M0 352H300M0 376H300" stroke="#9c978a" fill="none"/>`;
+ // wanita
+ s+=`<g class="nafas n2">`+
+  P('M95 164h14v36q-7 9-14 0Z','#f3cbaa')+
+  P('M86 196Q70 220 74 286L68 372Q40 388 8 390Q60 400 132 386L128 286Q134 220 114 196Z','#e9e6dc')+rep(70,i=>C(78+(i*29)%46,210+(i*47)%164,1.7,i%2?'#fff':'#cfc9b8','stroke="none"'))+
+  P('M86 374h13l2 8h-17ZM106 374h13l2 8h-17Z','#f6f1e6')+
+  C(80,118,13,'#241a16')+muka(102,140,true,'#f3cbaa')+
+  P('M76 140C70 102 134 100 128 140C120 122 108 116 100 116Q92 134 76 140Z','#241a16')+C(75,158,3.5,'#e9d39a')+C(129,158,3.5,'#e9d39a')+
+  P('M84 196q18 16 34 0l4 20q-20 14-42 0Z','#f6f3ea')+
+  `<g class="lambai" style="transform-origin:80px 240px">`+rep(9,i=>bunga(46+(i%3)*17+(i>5?8:0),232+Math.floor(i/3)*14,11,'#f7cf3d','#e59a1f'))+
+  daun(52,268,30,70,'#6b9a55')+daun(68,266,28,108,'#47754a')+P('M62 266l18 0-6 30h-6Z','#f6f1e6')+E(80,262,8,7,'#f3cbaa')+`</g>`+
+  P('M84 210Q66 232 72 262L84 260Q84 238 100 224ZM118 210Q142 230 134 254L116 250Z','#e9e6dc')+anjing(130,240,.82)+`</g>`;
+ // pria
+ s+=`<g class="nafas">`+
+  P('M193 156h14v36q-7 9-14 0Z','#edc09a')+
+  P('M170 268L174 374h19l7-86 7 86h19l4-106Z','#e8e0cc')+P('M172 374h22v10h-24ZM207 374h22l2 10h-24Z','#1f1b19')+
+  P('M162 196Q154 232 160 292H242Q246 228 236 196L212 184H188Z','#f3eee0')+P('M188 184l12 10 12-10v12l-12 6-12-6Z','#e6ddc6')+
+  `<path d="M200 202V290" stroke="#cbbf9f"/>`+rep(4,i=>C(200,214+i*20,2.6,'#c9a553'))+
+  muka(200,132,false,'#edc09a')+
+  P('M172 128q-6-36 30-38t28 38q-4-16-14-18-18 8-34 0-8 6-10 18Z','#1d1512')+
+  bunga(222,214,11,'#f7cf3d','#e59a1f')+daun(226,222,18,60,'#47754a')+
+  P('M164 204Q142 236 164 258L196 262L192 246L172 238Z','#f3eee0')+P('M236 204Q258 240 230 260L204 264L208 248L228 236Z','#f3eee0')+
+  anjing(194,238,.92)+E(176,258,9,7,'#edc09a')+E(218,260,9,7,'#edc09a')+`</g>`;
+ return s+hati;
+}
+function rect(x,y,w,h,f){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="none"/>`}
+function khonghucu(){
+ let s=rect(0,0,300,400,'#6e0f16');
+ s+=rep(96,i=>{const x=(i*83)%310-4,y=(i*59)%330;return Math.abs(x-150)<74&&y<130?'':bunga(x,y,13+(i*5)%9,['#a5141f','#c01f2a','#8c0f19'][i%3],'#e4b14d')+`<path d="M${x-5} ${y}a5 5 0 1 1 8 4" fill="none" stroke="#7a0a12" stroke-width="1.6"/>`});
+ s+=C(150,70,62,'#8d1219','stroke="#e4b14d" stroke-width="3"')+C(150,70,54,'none','stroke="#e4b14d" stroke-width="1"')+`<text x="150" y="98" text-anchor="middle" font-size="80" font-family="'Noto Serif SC','Songti SC',SimSun,serif" fill="#f1ca6a" stroke="none">囍</text>`;
+ s+=rect(0,372,300,28,'#4c0a10');
+ // wanita
+ s+=`<g class="nafas n2">`+
+  P('M84 130C54 150 62 220 74 240L92 214Z','#1d1412')+C(86,118,15,'#1d1412')+
+  P('M80 200Q68 232 78 262Q86 290 66 330Q52 370 28 392Q96 404 146 386Q130 340 128 300Q122 262 130 232Q132 210 120 200Q104 214 80 200Z','#a3121d')+
+  P('M80 200Q104 214 120 200Q128 190 136 196Q142 214 128 224Q104 236 78 224Q62 212 66 196Q74 190 80 200Z','#8c0f19')+
+  rep(40,i=>bunga(80+(i*23)%46,226+(i*41)%150,3.6,'#e4b14d','#fbe3a0'))+`<path d="M96 240Q86 300 60 368M108 250Q116 320 120 380" fill="none" stroke="#e4b14d" stroke-width="1.5"/>`+
+  muka(102,148,true,'#f3cbaa')+
+  P('M76 148C70 108 134 106 128 148C122 130 112 122 104 122Q96 142 76 148Z','#1d1412')+
+  bunga(80,128,11,'#c01f2a','#f1ca6a')+rep(3,i=>`<path d="M${74+i*3} ${138}v${16+i*4}" stroke="#e4b14d" stroke-width="1.5"/>`+C(74+i*3,156+i*4,2.4,'#f1ca6a'))+C(129,168,4,'#f1ca6a')+
+  P('M80 208Q62 240 74 276L88 272Q82 244 96 224Z','#f3cbaa')+E(82,276,6,8,'#f3cbaa')+`</g>`;
+ // pria
+ s+=`<g class="nafas">`+
+  P('M172 300L174 376h22l4-64 4 64h22l4-78Z','#7a0c15')+P('M172 376h25v10h-27ZM204 376h25l3 10h-28Z','#1f1412')+
+  P('M156 206Q150 250 160 318H240Q250 246 242 206L214 192H186Z','#9d111c')+P('M188 192q12 10 24 0v-10h-24Z','#8a0e18')+
+  `<path d="M200 198V316" stroke="#6a0a12" stroke-width="2"/>`+rep(5,i=>`<path d="M190 ${210+i*22}h20" stroke="#e4b14d" stroke-width="2.4"/>`+C(200,210+i*22,2.6,'#f1ca6a'))+
+  muka(200,140,false,'#e9bb92')+
+  P('M172 134q-5-28 12-36 6-12 26-8 24 4 18 44-6-20-14-22-20 10-34 2-6 8-8 20Z','#1a1210')+
+  P('M240 210Q262 250 244 310L230 306Q240 262 224 232Z','#9d111c')+E(236,312,7,9,'#e9bb92')+
+  P('M160 210Q134 240 138 262L188 272L190 254L158 248Q160 232 176 222Z','#9d111c')+
+  P('M104 244q16-8 32 4l20 6 2 14-24-2-30-10Z','#f3cbaa')+E(188,263,9,8,'#e9bb92')+`</g>`;
+ return s+`<g transform="translate(0 92)">${hati}</g>`;
+}
+const ART={hindu,buddha,khonghucu};
+const gambar=(r,vb,cls,label)=>`<svg class="potret ${cls||''}" viewBox="${vb||'0 0 300 400'}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${label}" stroke="${O}" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">${ART[r]()}</svg>`;
+const st=document.createElement('style');
+st.textContent=`.potret{display:block;width:100%;height:100%}.moon .potret{position:absolute;inset:0}
+.potret .nafas{animation:ps-nafas 4s ease-in-out infinite}.potret .n2{animation-delay:-2s}
+.potret .kedip{transform-box:fill-box;transform-origin:center;animation:ps-kedip 4.6s infinite}
+.potret .lambai{animation:ps-lambai 3.4s ease-in-out infinite}
+.potret .kilau{animation:ps-kilau 1.8s ease-in-out infinite}
+.potret .melayang{animation:ps-layang 2.4s ease-in-out infinite}
+.potret .anjing{animation:ps-nafas 1.7s ease-in-out infinite}
+.potret .ekor{transform-box:fill-box;transform-origin:0 80%;animation:ps-ekor .5s ease-in-out infinite alternate}
+@keyframes ps-nafas{50%{transform:translateY(-2.5px)}}@keyframes ps-kedip{0%,91%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes ps-lambai{50%{transform:rotate(3.5deg)}}@keyframes ps-kilau{50%{transform:scale(.25);opacity:.2}}
+@keyframes ps-layang{50%{transform:translateY(-9px)}}@keyframes ps-ekor{to{transform:rotate(22deg)}}
+.gal div.ilus{padding:0;overflow:hidden;background:none}.gal div.lebar{grid-column:1/-1;border-radius:150px 150px 8px 8px}`;
+document.head.append(st);
+const gal=document.querySelector('.gal'),asli=gal?gal.innerHTML:'',ket=gal&&gal.nextElementSibling,ketAsli=ket?ket.textContent:'';
+const CROP={hindu:['62 70 190 230','108 222 90 120'],buddha:['70 90 170 210','110 200 110 130'],khonghucu:['66 90 170 210','80 190 130 160']};
+const NAMA={hindu:'Ilustrasi pengantin adat Bali',buddha:'Ilustrasi pengantin busana putih di taman',khonghucu:'Ilustrasi pengantin busana merah'};
+function pasang(r){
+ const moon=document.querySelector('.moon');
+ if(moon){moon.querySelectorAll('.potret').forEach(e=>e.remove());
+  const c=moon.querySelector('.couple');if(c)c.style.display=ART[r]?'none':'';
+  if(ART[r])moon.insertAdjacentHTML('beforeend',gambar(r,{hindu:'45 62 220 220',buddha:'40 80 220 220',khonghucu:'45 80 210 210'}[r],'',NAMA[r]));}
+ if(gal){gal.innerHTML=ART[r]?`<div class="ilus lebar">${gambar(r,'','',NAMA[r])}</div>`+CROP[r].map(v=>`<div class="ilus">${gambar(r,v,'',NAMA[r])}</div>`).join(''):asli;
+  if(ket)ket.textContent=ART[r]?'Ilustrasi contoh: nanti diganti foto klien.':ketAsli;}
+}
+const lama=window.agama;window.agama=k=>{lama(k);pasang(k)};
+pasang(document.getElementById('main').dataset.r);
+})();
+</script>
+<script id="latar">
+(()=>{
+const gaya=document.createElement("style");gaya.textContent=`.cover .in>img.latar{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;pointer-events:none;z-index:0}.cover .in>:not(img){position:relative}.scene>img.ib{transform:scale(.9);transform-origin:50% 63%}`;document.head.append(gaya);
+document.querySelectorAll('.scene>img.bg[data-a="bg.jpg"]').forEach(i=>i.insertAdjacentHTML("afterend",'<img class="bg ib" alt="">'));
+document.querySelector(".cover .in").insertAdjacentHTML("afterbegin",'<img class="latar" data-a="bg.jpg" alt=""><img class="latar ib" alt="">');
+document.querySelector(".cover .latar[data-a]").src=document.querySelector('.scene>img.bg[data-a="bg.jpg"]').getAttribute("src");
+const sebelum=window.agama;window.agama=k=>{sebelum(k);document.querySelectorAll("img.ib").forEach(i=>i.src="ibadah-"+k+".webp")};
+document.querySelectorAll("img.ib").forEach(i=>i.src="ibadah-"+document.getElementById("main").dataset.r+".webp");
+})();</script>
+<script id="kelopak">
+(()=>{const P={"zamrud": ["#e8e0c4", "#fffcf0"], "fajar": ["#f0a6aa", "#ffe8e4"], "malam": ["#a6b2e6", "#ecf0ff"]},s=document.createElement("style");document.head.append(s);
+const atur=()=>{const i=document.querySelector('img[src$="-top.webp"]');if(!i)return;const c=P[i.getAttribute("src").split("-")[0]];if(!c)return;s.textContent=`main .petals i,.petals i{background:${c[0]}!important}`};
+document.addEventListener("click",()=>setTimeout(atur));atur();})();
+</script>
+<script id="nama">
+(()=>{const P={"zamrud": [["#7b2338", "rgba(255,250,238,0.9)", "rgb(255,250,238)"], ["#7b2338", "rgba(255,250,238,0.9)", "rgb(255,250,238)"]], "fajar": [["#6a1646", "rgba(255,250,238,0.9)", "rgb(255,250,238)"], ["#6a1646", "rgba(255,250,238,0.9)", "rgb(255,250,238)"]], "malam": [["#ffdc85", "rgba(18,13,8,0.68)", "rgb(18,13,8)"], ["#ffdc85", "rgba(18,13,8,0.68)", "rgb(18,13,8)"]]},s=document.createElement("style");s.textContent=".cover h1,main .hero h1,main .scene h2{position:relative;isolation:isolate;font-weight:700!important;width:fit-content;margin-left:auto!important;margin-right:auto!important}\n.cover h1::before,main .hero h1::before,main .scene h2::before{content:\"\";position:absolute;inset:-12% -22%;z-index:-1;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,var(--pl) 62%,transparent)}\n.cover h1{color:var(--nc)!important;--pl:var(--pc);text-shadow:0 0 6px var(--hc),0 0 2px var(--hc)!important}\nmain .hero h1,main .scene h2,main .mono{color:var(--nh)!important;--pl:var(--ph);text-shadow:0 0 6px var(--hh),0 0 2px var(--hh)!important}\n.plat>:not(h1),.cover .in>:not(img):not(h1):not(.env):not(button):not(.plat),.hero .tx>:not(h1){position:relative;z-index:1}\n.plat.head{padding:12px 26px;border-radius:18px;background:rgba(255,250,238,.93);box-shadow:0 4px 18px rgba(0,0,0,.18)}.plat.head>p{color:#3d2a1c!important;font-weight:600}.plat.head h1::before{display:none}\n.plat.foot label{display:block;width:fit-content;margin:0 auto 10px;padding:8px 18px;border-radius:14px;background:rgba(255,250,238,.93);color:#3d2a1c;box-shadow:0 4px 18px rgba(0,0,0,.18)}";document.body.append(s);
+const atur=()=>{const i=document.querySelector('img[src$="-top.webp"]');if(!i)return;const c=P[i.getAttribute("src").split("-")[0]];if(!c)return;const r=document.documentElement.style;["c","h"].forEach((k,n)=>["n","p","h"].forEach((j,x)=>r.setProperty("--"+j+k,c[n][x])))};
+document.addEventListener("click",()=>setTimeout(atur));atur();})();
+</script>
+<script id="tautan">
+(()=>{const q=new URLSearchParams(location.search),klik=s=>{const b=document.querySelector(s);if(b)b.click()};
+if(q.get("acara"))klik('#rel button[data-k="'+CSS.escape(q.get("acara"))+'"]');
+const w=q.get("warna");if(w)[...document.querySelectorAll("#tabs button")].find(b=>b.textContent.trim().toLowerCase()===w.toLowerCase())?.click();
+const n=q.get("to");if(n){const i=document.getElementById("guest");i.value=n.slice(0,60);i.readOnly=true}
+if(q.get("tamu")==="1"){const s=document.createElement("style");s.textContent="nav{display:none!important}.cover .in,.hero,#main .scene{height:100vh!important;height:100svh!important;min-height:0!important}";document.head.append(s)}})();
+</script>
+<a id="kembali" href="./" style="position:fixed;left:14px;bottom:18px;z-index:9999;padding:10px 16px;border-radius:30px;background:#fffaf0f2;color:#7b2338;border:1px solid #c59a45;font:600 13px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px #0004">&larr; Kembali</a>
+<script>if(new URLSearchParams(location.search).get("tamu")==="1")document.getElementById("kembali").remove()</script>
+</body>
+</html>
