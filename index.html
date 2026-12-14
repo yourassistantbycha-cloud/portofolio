@@ -416,7 +416,6 @@ $$('.bento>div').forEach(c=>{c.onpointermove=e=>{if(e.pointerType!=='mouse')retu
 (()=>{
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const svg=$('#sc'),stg=$('#stg'),dtl=$('#dtl');
-if('IntersectionObserver' in window&&svg.pauseAnimations)new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?svg.unpauseAnimations():svg.pauseAnimations()),{threshold:0}).observe(svg);
 const INK='#101014',OR='#ff6a3d';
 const sleep=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
 const A=s=>RM?'':s;
