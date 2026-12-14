@@ -31,14 +31,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #6a5c
 .chip{padding:9px 15px;border-radius:99px;background:var(--card);border:1.5px solid var(--line);font-weight:500;font-size:14px;transition:.2s}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--onink);border-color:var(--ink)}
 .card{border-radius:var(--r);background:var(--soft);padding:26px}
-.reveal{opacity:0;transform:translateY(26px);transition:.7s}.reveal.in{opacity:1;transform:none}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
 .noanim .reveal{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <style>
-nav{position:sticky;top:0;z-index:20;background:var(--navbg);backdrop-filter:blur(10px)}
+nav{position:sticky;top:0;z-index:20;background:var(--navbg);backdrop-filter:blur(10px)}@media(max-width:820px),(hover:none){nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}}
 nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
 .logo{font-weight:900;letter-spacing:-.04em;font-size:18px;margin-right:auto}
 .logo i{display:inline-block;width:12px;height:12px;border-radius:50%;background:#7b6dff;margin-right:7px}
@@ -410,12 +410,13 @@ $('#msg').oninput=link;$('#wa').onclick=()=>boom();
 function boom(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<50;i++){const c=document.createElement('i');c.className='conf';c.style.cssText=`left:${Math.random()*100}vw;background:${['#7b6dff','#4ccfa5','#ffb35c','#ff7aa8'][i%4]};animation-delay:${Math.random()*.5}s`;document.body.append(c);setTimeout(()=>c.remove(),2600)}}
 
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.04});$$('.reveal').forEach(e=>io.observe(e))}else document.documentElement.classList.add('noanim');
-$$('.bento>div').forEach(c=>{c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.transform=`perspective(700px) rotateY(${((e.clientX-r.left)/r.width-.5)*7}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*7}deg)`};c.onpointerleave=()=>c.style.transform=''});
+$$('.bento>div').forEach(c=>{c.onpointermove=e=>{if(e.pointerType!=='mouse')return;const r=c.getBoundingClientRect();c.style.transform=`perspective(700px) rotateY(${((e.clientX-r.left)/r.width-.5)*7}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*7}deg)`};c.onpointerleave=()=>c.style.transform=''});
 </script>
 <script>
 (()=>{
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const svg=$('#sc'),stg=$('#stg'),dtl=$('#dtl');
+if('IntersectionObserver' in window&&svg.pauseAnimations)new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?svg.unpauseAnimations():svg.pauseAnimations()),{threshold:0}).observe(svg);
 const INK='#101014',OR='#ff6a3d';
 const sleep=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
 const A=s=>RM?'':s;
@@ -605,9 +606,14 @@ window.__kantor={open,close};
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,$=s=>document.querySelector(s);
 const sec=$('#automasi');let q1,d1,d2,work,clock,run=false,vis=false;
 const ib=$('#ib1'),wp=$('#wp'),ws=$('#ws'),trk=$('#trk');
-function draw(){ib.innerHTML='';for(let i=0;i<Math.min(q1,14);i++){const s=document.createElement('span');s.textContent='📄';ib.append(s)}
- $('#q1').textContent=q1>14?'14+':q1;$('#d1').textContent=d1;$('#d2').textContent=d2;$('#q2').textContent=0;
- wp.classList.toggle('busy',work>0);ws.classList.toggle('on',work>0)}
+const eq1=$('#q1'),ed1=$('#d1'),ed2=$('#d2'),eq2=$('#q2');let lq=-1,lb=-1,l1=-1,l2=-1,lw=null;
+function draw(){const n=Math.min(q1,14);
+ if(n!==lb){lb=n;ib.textContent='';const f=document.createDocumentFragment();for(let i=0;i<n;i++){const s=document.createElement('span');s.textContent='📄';f.append(s)}ib.append(f)}
+ if(q1!==lq){lq=q1;eq1.textContent=q1>14?'14+':q1}
+ if(d1!==l1){l1=d1;ed1.textContent=d1}
+ if(d2!==l2){l2=d2;ed2.textContent=d2}
+ eq2.textContent=0;
+ const b=work>0;if(b!==lw){lw=b;wp.classList.toggle('busy',b);ws.classList.toggle('on',b)}}
 function reset(){q1=0;d1=0;d2=0;work=0;clock=0;trk.querySelectorAll('.pk').forEach(e=>e.remove());draw()}
 function packet(){const p=document.createElement('span');p.className='pk';p.textContent='📄';trk.append(p);
  const w=trk.clientWidth*.88;requestAnimationFrame(()=>requestAnimationFrame(()=>{p.style.transform=`translateX(${w}px)`}));
