@@ -58,7 +58,7 @@ button:hover{background:var(--t);color:var(--w)}button:active{transform:translat
 #hero{position:relative;z-index:4;text-align:center;padding:clamp(70px,10.5svh,104px) 20px 0;pointer-events:none;display:grid;justify-items:center;gap:8px;opacity:calc(1 - var(--p,0)*1.6);transform:translateY(calc(var(--p,0)*-90px))}
 #hero a{pointer-events:auto}.on #hero{visibility:hidden}
 h1{font-size:clamp(34px,4vw,54px);line-height:1.06;font-weight:800;letter-spacing:-.035em}
-#hero p{max-width:52ch;font-size:clamp(15.5px,1.25vw,17.5px);line-height:1.5}
+#hero .x{font-size:16px;max-width:560px!important}#hero p{max-width:52ch;font-size:clamp(15.5px,1.25vw,17.5px);line-height:1.5}
 .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:8px}.cta a{display:inline-block;padding:10px 20px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid #fff}.cta a:first-child{background:#fff;color:#0e3c4c}.cta a:hover{background:#0e3c4c;color:#fff;border-color:#0e3c4c}
 #wait{position:absolute;left:0;right:0;top:62%;text-align:center;font-size:14px}#hint{position:absolute;left:0;right:0;margin:auto;bottom:98px;text-align:center;font-size:14px;font-weight:600;z-index:3;pointer-events:none;opacity:calc(1 - var(--p,0)*3)}
 #stick .run{position:absolute;left:0;right:0;bottom:0;z-index:5;transform:translateY(105%);transition:transform 0.464s cubic-bezier(.2,.9,.3,1),visibility 0s 0.464s;visibility:hidden;background:#0e3c4cee}#stick.on .run{transform:none;visibility:visible;transition-delay:0s}
@@ -462,7 +462,7 @@ const small=Math.min(innerWidth,innerHeight)<600;
 const R=new T.WebGLRenderer({canvas:cv3,antialias:true,powerPreference:'high-performance'});
 R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.5,160);
-const mc={},mat=(c,o)=>{if(o)return new T.MeshStandardMaterial({color:c,roughness:.82,...o});if(!mc[c]){mc[c]=new T.MeshStandardMaterial({color:c,roughness:.82});mc[c].userData.plain=1}return mc[c]};
+const mc={},mat=(c,o)=>{if(o){if('metalness'in o||o.roughness<.5)return new T.MeshStandardMaterial({color:c,roughness:.82,...o});const{roughness,...q}=o;return new T.MeshLambertMaterial({color:c,...q})}if(!mc[c]){mc[c]=new T.MeshLambertMaterial({color:c});mc[c].userData.plain=1}return mc[c]};
 /* join still parts that share a colour, so the graphics card draws them in one go */
 const bake=(root,list=[...root.children])=>{root.updateWorldMatrix(true,true);const inv=root.matrixWorld.clone().invert(),by=new Map();list.forEach(o=>o.traverse(m=>{if(m.isMesh&&!m.isInstancedMesh&&m.material.userData?.plain&&m.castShadow)(by.get(m.material)||by.set(m.material,[]).get(m.material)).push(m)}));by.forEach((ms,mt)=>{if(ms.length<2)return;const P=[],N=[];ms.forEach(m=>{const g=(m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone()).applyMatrix4(new T.Matrix4().multiplyMatrices(inv,m.matrixWorld));P.push(g.attributes.position.array);N.push(g.attributes.normal.array);m.removeFromParent()});const n=P.reduce((a,b)=>a+b.length,0),p=new Float32Array(n),q=new Float32Array(n);let o=0;P.forEach((a,i)=>{p.set(a,o);q.set(N[i],o);o+=a.length});const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(q,3));const m=new T.Mesh(g,mt);m.castShadow=m.receiveShadow=true;root.add(m)});return root};
 const add=(p,g,m,x=0,y=0,z=0,cast=true)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=cast;o.receiveShadow=true;p.add(o);return o};
@@ -547,7 +547,7 @@ item(tag('10K+','homes passed','in East Java',0xf0b48f,2),-8.9,-5.4,-3.9,-6.4,.1
 /* camera: target x,y,z, azimuth, elevation, distance */
 const K={hero:[0,1,.2,0,.6,26.4],s:[[-1.6,2,.5,-.42,.42,11.5],[-.5,3,-.6,.2,.3,12],[.2,2.2,.2,-.06,.74,16.5],[-2.6,2.1,.8,-.36,.3,9.6],[.1,2.3,.2,-.34,.38,13.5],[3.3,2,.7,.34,.44,12.5]]};
 let tall=false,Wd=1,Ht=1,stg=-1,yaw=0,yawV=0,night=0,shift=0,mx=0,my=0;const cur=[0,4,0,.7,1.1,46],cd={at:0,on:false};
-const size=()=>{Wd=stick.clientWidth;Ht=stick.clientHeight;tall=Wd/Ht<.95;R.setPixelRatio(Math.min(devicePixelRatio||1,small?1.6:1.75));R.setSize(Wd,Ht,false);cam.aspect=Wd/Ht;items.forEach(g=>{const u=g.userData;u.hx=tall?u.tx:u.wx;u.hz=tall?u.tz:u.wz});mt.scale.set(tall?.86:1,1,tall?1.5:1)};size();
+const size=()=>{Wd=stick.clientWidth;Ht=stick.clientHeight;tall=Wd/Ht<.95;R.setPixelRatio(Math.min(devicePixelRatio||1,small?1.5:1.25));R.setSize(Wd,Ht,false);cam.aspect=Wd/Ht;items.forEach(g=>{const u=g.userData;u.hx=tall?u.tx:u.wx;u.hz=tall?u.tz:u.wz});mt.scale.set(tall?.86:1,1,tall?1.5:1)};size();
 let t0=0,go4=0,tim=0;const ease=k=>k<0?0:k>1?1:k*k*(3-2*k),back=k=>k<=0?0:k>=1?1:1+2.7*Math.pow(k-1,3)+1.7*Math.pow(k-1,2);
 W3={stage(n){stg=n;tim=0;yaw*=.3;H3.forEach(h=>{h.on=0})},light(i){H3[i].on=1}};
 /* pointer */
@@ -559,7 +559,7 @@ cv3.onpointermove=e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;i
 const upp=()=>{if(drag&&drag.userData){drag.userData.held=0;if(moved<6&&drag.userData.pad){page=(page+1)%4;sheets.forEach((s,i)=>s.userData.t=i<page?1:0)}else if(moved<6)drag.userData.vh=5}else if(drag&&drag.house!==undefined&&moved<8)light(homes[drag.house]);down=drag=null;cv3.style.cursor='grab'};cv3.onpointerup=cv3.onpointercancel=upp;
 /* loop */
 let slow=0,cnt=0,pr=1,last=0,vis=true,raf3=0,idle=0;const q=new T.Vector3();
-const frame=now=>{raf3=requestAnimationFrame(frame);const dt=Math.max(0,Math.min(.05,(now-last)/1000||.016));if(now-last>30)slow++;if(++cnt===60){if(slow>30&&pr<3){pr++;R.setPixelRatio(pr===2?1:.8);R.setSize(Wd,Ht,false);if(pr===3)R.shadowMap.type=T.PCFShadowMap}slow=cnt=0}last=now;if(!t0)t0=now;const el=(now-t0)/1000,intro=calm?9:el,still=document.body.classList.contains('hold')||calm;if(!still)idle+=dt;tim+=dt;const d=(a,b,r)=>calm?b:a+(b-a)*(1-Math.exp(-dt*r));
+let fr3=0;const frame=now=>{raf3=requestAnimationFrame(frame);const dt=Math.max(0,Math.min(.05,(now-last)/1000||.016));const gp=now-last;if(gp<200){if(gp>23)slow++;cnt++}if(cnt>=40){if(slow>20&&pr<3){pr++;R.setPixelRatio(pr===2?1:.8);R.setSize(Wd,Ht,false);if(pr===3)R.shadowMap.type=T.PCFShadowMap}slow=cnt=0}last=now;if(!t0)t0=now;const el=(now-t0)/1000,intro=calm?9:el,still=document.body.classList.contains('hold')||calm;if(!still)idle+=dt;tim+=dt;const d=(a,b,r)=>calm?b:a+(b-a)*(1-Math.exp(-dt*r));
  const k=stg<0?K.hero:K.s[stg],zoom=stg<0?(tall?1.52:Math.max(1,1.62/cam.aspect)):(tall?1.42:Math.max(1,1.35/cam.aspect));for(let i=0;i<5;i++)cur[i]=d(cur[i],k[i],stg<0&&el<2.5?2.1:3.1);cur[5]=d(cur[5],k[5]*zoom,stg<0&&el<2.5?2.1:3.1);
  if(drag!=='yaw'){yaw+=yawV;yawV*=Math.exp(-dt*3);if(stg>=0)yaw=d(yaw,0,.5)}const hov=still||tall?0:1,az=cur[3]+yaw+mx*.05*hov+(tall&&stg<0?.0:0),e=Math.max(.16,cur[4]+(tall&&stg<0?.12:0)-my*.03*hov);
  cam.position.set(cur[0]+Math.sin(az)*Math.cos(e)*cur[5],cur[1]+Math.sin(e)*cur[5],cur[2]+Math.cos(az)*Math.cos(e)*cur[5]);cam.lookAt(cur[0],cur[1],cur[2]);shift=d(shift,stg<0?(tall?-.075:-.13):(tall?.2:.14),4);cam.setViewOffset(Wd,Ht,0,shift*Ht,Wd,Ht);
@@ -577,7 +577,7 @@ const frame=now=>{raf3=requestAnimationFrame(frame);const dt=Math.max(0,Math.min
  /* desk objects fall in, can be picked up, and slide away once the story starts */
  items.forEach((g,i)=>{const u=g.userData,fl=u.fl||0;if(!u.in){u.in=1;u.h=calm?0:9+i*1.6;u.vh=0}if(u.held&&moved>5){u.h=d(u.h,1.1,12);u.vh=0}else{u.vh-=34*dt;u.h+=u.vh*dt;if(u.h<0){u.h=0;u.vh=u.vh<-3?-u.vh*.32:0}}u.tl=d(u.tl,0,6);u.out=d(u.out||0,stg<0?0:1,3);const s=Math.sign(u.hx||1),bob=fl?Math.sin(idle*1.2+u.ph)*.12:0;g.visible=u.out<.97;g.position.set(u.hx+u.ox+s*u.out*13,(fl||.03)+u.h+bob,u.hz+u.oz+u.out*(tall?Math.sign(u.hz)*10:0));if(fl)g.rotation.set(-cur[4]*.72,az*.8,u.a+u.tl*.6);else g.rotation.set(u.held?.1:0,u.a,u.tl)});
  sheets.forEach(s=>{const u=s.userData;if(Math.abs(u.k-u.t)>.001){u.k=d(u.k,u.t,5.5);const p=u.g.attributes.position,b=u.base,c=Math.sin(u.k*Math.PI);for(let i=0;i<p.count;i++){const z=b[i*3+2];p.setY(i,c*.55*Math.sin(z/4.16*3.1))}p.needsUpdate=true;u.g.computeVertexNormals();s.rotation.x=-u.k*Math.PI*.985;s.visible=u.k<.985}else s.visible=u.t<1});
- R.render(scene,cam)};
+ fr3++;R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=fr3<4||fr3%4===0;R.render(scene,cam)};
 new IntersectionObserver(e=>{vis=e[0].isIntersecting;cancelAnimationFrame(raf3);if(vis){last=performance.now();raf3=requestAnimationFrame(frame)}}).observe(stick);
 new ResizeObserver(size).observe(stick);
 /* scroll drives the story */
@@ -592,10 +592,10 @@ addEventListener('wheel',()=>{if(pt){clearTimeout(pt);pt=0;label()}},{passive:tr
 /* second and third 3D stages: the office and the tools. They share the parts kit above. */
 const stage3=(cv,o)=>{const r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.setClearColor(0,0);
 const sc3=new T.Scene(),c=new T.PerspectiveCamera(o.fov||30,1,.3,90),h=new T.HemisphereLight(0xf2faff,o.ground||0xb98f70,o.hemi||1.7),s=new T.DirectionalLight(0xfff0dc,2.3);s.position.set(...(o.sun||[-6,10,8]));s.castShadow=true;s.shadow.mapSize.setScalar(1024);const z=o.span||8;Object.assign(s.shadow.camera,{left:-z,right:z,top:z,bottom:-z,near:1,far:32});s.shadow.bias=-.0008;s.shadow.normalBias=.03;s.shadow.radius=5;sc3.add(h,s);
-const S={r,scene:sc3,cam:c,w:1,h:1,yaw:0,mx:0,my:0,tick:null,idle:0,sun:s};let pr=Math.min(devicePixelRatio||1,1.75),run=0,la=0,slow=0,n=0,hold=0,x0=0,vel=0;
+const S={r,scene:sc3,cam:c,w:1,h:1,yaw:0,mx:0,my:0,tick:null,idle:0,sun:s};let pr=Math.min(devicePixelRatio||1,1.25),run=0,la=0,slow=0,n=0,hold=0,x0=0,vel=0;
 const fit=()=>{const w=cv.clientWidth,hh=cv.clientHeight;if(!w||!hh)return;S.w=w;S.h=hh;r.setPixelRatio(pr);r.setSize(w,hh,false);c.aspect=w/hh;c.updateProjectionMatrix()};S.fit=fit;
 S.look=(k,zoom=1)=>{const a=k[3]+S.yaw+S.mx*.07,e=Math.max(.02,k[4]-S.my*.04),d=k[5]*zoom;c.position.set(k[0]+Math.sin(a)*Math.cos(e)*d,k[1]+Math.sin(e)*d,k[2]+Math.cos(a)*Math.cos(e)*d);c.lookAt(k[0],k[1],k[2])};
-const loop=t=>{run=requestAnimationFrame(loop);const dt=Math.max(0,Math.min(.05,(t-la)/1000||.016));if(t-la>32)slow++;if(++n===60){if(slow>30&&pr>.8){pr=pr>1?1:.75;fit()}slow=n=0}la=t;if(!calm)S.idle+=dt;if(!hold){S.yaw+=vel;vel*=Math.exp(-dt*4);if(!o.free)S.yaw*=Math.exp(-dt*1.2)}S.tick&&S.tick(dt);r.render(sc3,c)};
+const loop=t=>{run=requestAnimationFrame(loop);const dt=Math.max(0,Math.min(.05,(t-la)/1000||.016));const gp=t-la;if(gp<200){if(gp>23)slow++;n++}if(n>=40){if(slow>20&&pr>.8){pr=pr>1?1:.75;fit()}slow=n=0}la=t;if(!calm)S.idle+=dt;if(!hold){S.yaw+=vel;vel*=Math.exp(-dt*4);if(!o.free)S.yaw*=Math.exp(-dt*1.2)}S.tick&&S.tick(dt);S.fr=(S.fr||0)+1;r.shadowMap.autoUpdate=false;r.shadowMap.needsUpdate=S.fr<4||S.fr%4===0;r.render(sc3,c)};
 new IntersectionObserver(e=>{cancelAnimationFrame(run);if(e[e.length-1].isIntersecting){fit();la=performance.now();run=requestAnimationFrame(loop)}}).observe(cv);new ResizeObserver(fit).observe(cv);
 cv.addEventListener('pointerdown',e=>{hold=1;x0=e.clientX;cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();S.mx=(e.clientX-b.left)/b.width*2-1;S.my=(e.clientY-b.top)/b.height*2-1;if(hold){vel=(e.clientX-x0)*.006;S.yaw+=vel;x0=e.clientX}});['pointerup','pointercancel'].forEach(k=>cv.addEventListener(k,()=>hold=0));cv.addEventListener('pointerleave',()=>{S.mx=S.my=0});
 S.xy=v=>{const p=v.clone().project(c);return[(p.x+1)/2*S.w,(1-p.y)/2*S.h]};fit();return S};
