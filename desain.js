@@ -70,6 +70,12 @@ export function siap(){const box=$('#ds-gb');flat=document.createElement('canvas
  (document.fonts?document.fonts.load('40px Hand'):Promise.resolve()).then(()=>{if(S3)S3.kotor=1;else kertas()});
  ke(0);let lihat=0;new IntersectionObserver(e=>{lihat=e.at(-1).isIntersecting;if(lihat&&!mulai){mulai=1;setTimeout(main,S3||calm?0:500)}},{threshold:.45}).observe(box);tulis()}
 
+/* small plan inside the office room */
+export function mini(el,hidup){const c=el.querySelector('canvas'),i=el.querySelector('input'),b=el.querySelector('b'),n=el.querySelector('.ds-n');let t0=performance.now();const g=()=>{const w=Math.min(700,Math.round((c.clientWidth||340)*Math.min(2,devicePixelRatio||1)));if(c.width!==w){c.width=w;c.height=Math.round(w*SH/SW)}};
+ const isi=()=>{b.textContent=nf(st.L)+' m';n.innerHTML=[1,2,3,4].map(k=>rab()[k]).map(r=>`<div>${t(r[1],r[2])}<b>${nf(r[3])} ${r[4]}</b></div>`).join('')};i.value=st.L;isi();
+ const f=q=>{if(!hidup()||!c.isConnected)return;const p=calm?1:Math.min(1,(q-t0)/1900);g();gambar(c,st.L,st.W,p,true);if(p<1)requestAnimationFrame(f)};document.fonts.load('40px Hand').finally(()=>requestAnimationFrame(f));
+ i.oninput=()=>{st.L=+i.value;t0=-1e9;isi();g();gambar(c,st.L,st.W,1,true);if(rows.length){tulis();kertas()}}}
+
 /* ---------- the same room as a paper model */
 export function tiga(K){const{T,stage,add,grp,box,cyl,sph,tor,damp,ease,back,small,dark}=K,gb=$('#ds-gb'),cv=document.createElement('canvas');cv.className='c3';cv.setAttribute('role','img');cv.setAttribute('aria-label','Model 3D kamar contoh di atas kertas denah. Geser untuk memutar.');gb.append(cv);
  const S=stage(cv,{fov:28,span:7.4,sun:[-6,12,7]}),R=grp(S.scene),pc=document.createElement('canvas');pc.width=small?1240:1720;pc.height=Math.round(pc.width*SH/SW);gambar(pc,st.L,st.W,1,small);const pt=new T.CanvasTexture(pc);pt.colorSpace=T.SRGBColorSpace;pt.anisotropy=8;
